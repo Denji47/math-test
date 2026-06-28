@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Math Quiz - Test Yourself</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <!-- Header -->
+      <header class="header">
+        <h1 class="title">🎯 Math Quiz Challenge</h1>
+        <p class="subtitle">Test yourself with diverse math problems</p>
+      </header>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <!-- Home Screen -->
+        <div id="homeScreen" class="screen active">
+          <div class="welcome-box">
+            <h2>Choose Difficulty Level</h2>
+            <div class="difficulty-buttons">
+              <button
+                class="difficulty-btn easy-btn"
+                onclick="startQuiz('easy')"
+              >
+                <span class="level-icon">🟢</span>
+                <span class="level-name">Easy</span>
+                <span class="level-desc">20 Basic Problems</span>
+              </button>
+              <button
+                class="difficulty-btn normal-btn"
+                onclick="startQuiz('normal')"
+              >
+                <span class="level-icon">🟡</span>
+                <span class="level-name">Medium</span>
+                <span class="level-desc">30 Intermediate Problems</span>
+              </button>
+              <button
+                class="difficulty-btn hard-btn"
+                onclick="startQuiz('hard')"
+              >
+                <span class="level-icon">🔴</span>
+                <span class="level-name">Hard</span>
+                <span class="level-desc">40 Advanced Problems</span>
+              </button>
+              <button
+                class="difficulty-btn impossible-btn"
+                onclick="startQuiz('impossible')"
+              >
+                <span class="level-icon">⚫</span>
+                <span class="level-name">Impossible</span>
+                <span class="level-desc">50 Expert Problems</span>
+              </button>
+            </div>
+          </div>
+          <div class="stats-box">
+            <h3>Your Statistics</h3>
+            <div class="stats-grid">
+              <div class="stat-item">
+                <span class="stat-label">Problems Solved:</span>
+                <span class="stat-value" id="totalSolved">0</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">Correct Answers:</span>
+                <span class="stat-value" id="correctAnswers">0</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">Success Rate:</span>
+                <span class="stat-value" id="successRate">0%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quizScreen" class="screen">
+          <div class="quiz-header">
+            <div class="progress-bar">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="quiz-info">
+              <span class="question-counter">
+                <span id="currentQuestion">1</span> /
+                <span id="totalQuestions">20</span>
+              </span>
+              <span class="difficulty-badge" id="difficultyBadge">Easy</span>
+              <span class="score-display">
+                ✓ <span id="quizScore">0</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="quiz-content">
+            <div class="problem-box">
+              <h3 id="problemText">Problem</h3>
+            </div>
+
+            <div class="answer-box">
+              <label for="answerInput">Your Answer:</label>
+              <input
+                type="number"
+                id="answerInput"
+                class="answer-input"
+                placeholder="Enter your answer"
+                onkeypress="handleEnter(event)"
+              />
+              <span class="answer-hint" id="answerHint"></span>
+            </div>
+
+            <div class="button-group">
+              <button class="btn btn-submit" onclick="submitAnswer()">
+                Submit
+              </button>
+              <button class="btn btn-skip" onclick="skipProblem()">Skip</button>
+            </div>
+
+            <div class="feedback" id="feedback"></div>
+          </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="resultsScreen" class="screen">
+          <div class="results-box">
+            <h2>Quiz Completed! 🎉</h2>
+            <div class="score-circle">
+              <span class="final-score" id="finalScore">0</span>
+              <span class="total">/</span>
+              <span class="final-total" id="finalTotal">20</span>
+            </div>
+            <div class="results-details">
+              <div class="result-item">
+                <span class="result-label">Success Rate:</span>
+                <span class="result-value" id="resultPercentage">0%</span>
+              </div>
+              <div class="result-item">
+                <span class="result-label">Correct Answers:</span>
+                <span class="result-value" id="resultCorrect">0</span>
+              </div>
+              <div class="result-item">
+                <span class="result-label">Wrong Answers:</span>
+                <span class="result-value" id="resultWrong">0</span>
+              </div>
+              <div class="result-item">
+                <span class="result-label">Skipped:</span>
+                <span class="result-value" id="resultSkipped">0</span>
+              </div>
+            </div>
+            <div class="performance-feedback" id="performanceFeedback"></div>
+          </div>
+          <div class="button-group results-buttons">
+            <button class="btn btn-primary" onclick="goHome()">Go Home</button>
+          </div>
+        </div>
+      </main>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <p>© 2024 Math Quiz Platform - All Rights Reserved</p>
+      </footer>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
